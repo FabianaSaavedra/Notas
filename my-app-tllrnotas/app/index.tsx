@@ -34,7 +34,7 @@ const LoginScreen = () => {
 
       <Button
         title="Ingresar"
-        color="#ff0077"
+        color="#ce1bbf"
         onPress={handleLogin}
       />
 
@@ -50,6 +50,7 @@ const LoginScreen = () => {
             <Text style={styles.errorModalText}>{errorMessage}</Text>
             <Button 
               title="Aceptar" 
+              color="#1092e9"
               onPress={closeErrorModal}
             />
           </View>

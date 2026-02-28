@@ -1,6 +1,14 @@
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
-import { Button, FlatList, Modal, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+    Button,
+    FlatList,
+    Modal,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from "react-native";
 
 interface Nota {
   id: string;
@@ -19,13 +27,13 @@ const NotesScreen = () => {
     }
 
     const regex = /^\d+(\.\d{1,2})?$/;
-    
+
     if (!regex.test(value)) {
       return false;
     }
 
     const numValue = parseFloat(value);
-    
+
     if (isNaN(numValue) || numValue < 0 || numValue > 5) {
       return false;
     }
@@ -41,7 +49,7 @@ const NotesScreen = () => {
 
     if (!validateNota(nota)) {
       setErrorMessage(
-        "La nota debe ser numérica con 2 decimales (ej: 4.50) y estar entre 0.00 y 5.00"
+        "La nota debe ser numérica con 2 decimales (ej: 4.50) y estar entre 0.00 y 5.00",
       );
       return;
     }
@@ -97,10 +105,7 @@ const NotesScreen = () => {
         keyboardType="decimal-pad"
       />
 
-      <Button 
-        title="Agregar"
-        color="#ff0077"
-        onPress={handleAddNota} />
+      <Button title="Agregar" color="#ce1bbf" onPress={handleAddNota} />
 
       <View style={styles.promedioContainer}>
         <Text style={styles.promedioText}>
@@ -109,7 +114,6 @@ const NotesScreen = () => {
         </Text>
       </View>
 
-      
       <FlatList
         data={notas}
         renderItem={renderNota}
@@ -120,10 +124,10 @@ const NotesScreen = () => {
 
       <View style={styles.buttonsContainer}>
         <View style={styles.buttonWrapper}>
-          <Button title="Borrar" onPress={handleBorrar} color="#ff0077" />
+          <Button title="Borrar" onPress={handleBorrar} color="#ce1bbf" />
         </View>
         <View style={styles.buttonWrapper}>
-          <Button title="Salir" onPress={handleSalir} color="#0db1da" />
+          <Button title="Salir" onPress={handleSalir} color="#1092e9" />
         </View>
       </View>
 
@@ -137,7 +141,7 @@ const NotesScreen = () => {
           <View style={styles.modalView}>
             <Text style={styles.errorTitle}>Error</Text>
             <Text style={styles.errorModalText}>{errorMessage}</Text>
-            <Button title="Aceptar" onPress={closeErrorModal} />
+            <Button title="Aceptar" color="#1092e9" onPress={closeErrorModal} />
           </View>
         </View>
       </Modal>
@@ -168,13 +172,14 @@ const styles = StyleSheet.create({
       height: 2,
     },
     shadowOpacity: 0.25,
-    shadowRadius: 4,
+    shadowRadius: 40,
     elevation: 5,
     minWidth: 300,
   },
   title: {
     fontSize: 24,
     fontWeight: "bold",
+    marginTop: 20,
     marginBottom: 20,
     textAlign: "left",
   },
@@ -247,6 +252,7 @@ const styles = StyleSheet.create({
   buttonsContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
+    marginBottom: 20,
     marginTop: 30,
     gap: 10,
   },
